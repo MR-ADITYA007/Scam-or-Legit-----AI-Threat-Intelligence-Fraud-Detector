@@ -108,8 +108,8 @@ def build_ieee_pbl_report():
     ab_sum = ablation["summary"]
     ab_det = ablation["details"]
 
-    out_pdf = os.path.join(reports_dir, "USN1_USN2_PE_PBL.pdf")
-    artifact_pdf = os.path.join(artifact_dir, "USN1_USN2_PE_PBL.pdf")
+    out_pdf = os.path.join(reports_dir, "1MS24CS010_PE_PBL.pdf")
+    artifact_pdf = os.path.join(artifact_dir, "1MS24CS010_PE_PBL.pdf")
 
     doc = BaseDocTemplate(out_pdf, pagesize=A4)
     cover_frame = Frame(LEFT_M, BOTTOM_M, USABLE_W, PAGE_H - TOP_M - BOTTOM_M, id="cover")
@@ -173,8 +173,7 @@ def build_ieee_pbl_report():
     sub_tbl = Table(
         [
             [Paragraph("<b>Student Name</b>", s_tc_b), Paragraph("<b>USN</b>", s_tc_b)],
-            [Paragraph("Aditya Hegde", s_tc_c), Paragraph("1MS2_CS___", s_tc_c)],
-            [Paragraph("&lt;Student 2 Name&gt;", s_tc_c), Paragraph("1MS2_CS___", s_tc_c)],
+            [Paragraph("Aditya M Hegde", s_tc_c), Paragraph("1MS24CS010", s_tc_c)],
         ],
         colWidths=[220, 150],
         hAlign="CENTER",
@@ -736,8 +735,7 @@ def build_ieee_pbl_report():
 
     tb_data = [
         [Paragraph("<b>Name</b>", s_th), Paragraph("<b>USN</b>", s_th), Paragraph("<b>Contribution</b>", s_th)],
-        [Paragraph("Aditya Hegde", s_tc_c), Paragraph("1MS2_CS___", s_tc_c), Paragraph("Multi-layer V3 architecture (risk_engine.py, rag_engine.py, llm_analyzer.py), P1–P4 prompt design and ablation, N=150 live evaluation benchmarks, FastAPI/UI integration, and technical report authorship.", s_tc)],
-        [Paragraph("&lt;Student 2 Name&gt;", s_tc_c), Paragraph("1MS2_CS___", s_tc_c), Paragraph("&lt;Enter Student 2 contribution or remove row if solo project&gt;", s_tc)],
+        [Paragraph("Aditya M Hegde", s_tc_c), Paragraph("1MS24CS010", s_tc_c), Paragraph("Solo Author &amp; Developer: Multi-layer V3 architecture (risk_engine.py, rag_engine.py, llm_analyzer.py), P1–P4 prompt design and empirical ablation, N=150 live evaluation benchmarks, FastAPI/UI integration, and technical report authorship.", s_tc)],
     ]
     tb = Table(tb_data, colWidths=[105, 85, 243.2])
     tb.setStyle(TableStyle([
