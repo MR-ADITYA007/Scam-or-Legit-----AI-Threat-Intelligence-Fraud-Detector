@@ -36,11 +36,11 @@ USABLE_W = PAGE_W - LEFT_M - RIGHT_M  # 433.27 pt
 
 
 def draw_cover_page(canvas, doc):
-    """Cover page has NO page number per IEEE rules; place MSRIT logo at top-left corner."""
-    logo_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "msrit_logo.png")
+    """Cover page has NO page number per IEEE rules; place horizontal MSRIT logo at top-left corner."""
+    logo_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "msrit_full_logo.png")
     if os.path.exists(logo_path):
         canvas.saveState()
-        canvas.drawImage(logo_path, 54, PAGE_H - 122, width=58, height=76, preserveAspectRatio=True)
+        canvas.drawImage(logo_path, 54, PAGE_H - 104, width=190, height=57, preserveAspectRatio=True)
         canvas.restoreState()
 
 
@@ -161,16 +161,16 @@ def build_ieee_pbl_report():
     # =========================================================================
     # COVER PAGE (UNNUMBERED)
     # =========================================================================
-    story.append(Spacer(1, 78))
+    story.append(Spacer(1, 88))
     story.append(Paragraph("Department of Computer Science and Engineering", s_cover_bold))
     story.append(Spacer(1, 16))
-    story.append(Paragraph("A Project Report on", s_cover_center))
+    story.append(Paragraph("<i>A Project Report on</i>", s_cover_center))
     story.append(Spacer(1, 10))
     story.append(Paragraph(f"“{project_title}”", s_cover_title))
     story.append(Spacer(1, 16))
     story.append(Paragraph("For the Course – <b>Prompt Engineering (24CSAEC510)</b>", s_cover_center))
     story.append(Paragraph("20 Marks Component – Project Based Learning (PBL)", s_cover_center))
-    story.append(Spacer(1, 24))
+    story.append(Spacer(1, 22))
     story.append(Paragraph("<i>Submitted by</i>", s_cover_center))
     story.append(Spacer(1, 10))
 
@@ -189,13 +189,13 @@ def build_ieee_pbl_report():
         ("BOTTOMPADDING", (0, 0), (-1, -1), 6),
     ]))
     story.append(sub_tbl)
-    story.append(Spacer(1, 26))
+    story.append(Spacer(1, 24))
 
     story.append(Paragraph("<i>Under the guidance of</i>", s_cover_center))
     story.append(Spacer(1, 6))
     story.append(Paragraph("<b>Prof. Brunda G</b>", s_cover_bold))
     story.append(Paragraph("Assistant Professor, Dept. of CSE", s_cover_center))
-    story.append(Spacer(1, 38))
+    story.append(Spacer(1, 34))
 
     story.append(Paragraph("M S RAMAIAH INSTITUTE OF TECHNOLOGY", s_cover_inst))
     story.append(Paragraph("(Autonomous Institute, Affiliated to Visvesvaraya Technological University)", s_cover_center))
